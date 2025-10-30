@@ -26,7 +26,7 @@ struct AppStoreAutomator: AsyncParsableCommand {
     let token = try jwtStore.read()
     let authMiddleware = AuthMiddleware(token: token)
     let client = Client(
-      serverURL: try Servers.Server1.url,
+      serverURL: try Servers.Server1.url(),
       transport: URLSessionTransport(),
       middlewares: [authMiddleware])
 
@@ -56,7 +56,7 @@ struct AppStoreAutomator: AsyncParsableCommand {
   }
 
   // FIXME: - Update Types according to the latest API Schema and uncomment
-  
+
   // private func getMemoryMetrics(forAppWithID appID: String, using client: Client) async throws -> [Measurement] {
   //   let response = try await client.apps_hyphen_perfPowerMetrics_hyphen_get_to_many_related(
   //     Operations.apps_hyphen_perfPowerMetrics_hyphen_get_to_many_related.Input(
