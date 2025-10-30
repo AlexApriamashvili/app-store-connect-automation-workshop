@@ -1,4 +1,8 @@
+# System & IDES
 .DS_Store
+.vscode/
+
+# SPM & Xcode
 /.build
 /Packages
 xcuserdata/
@@ -6,8 +10,14 @@ DerivedData/
 .swiftpm/configuration/registries.json
 .swiftpm/xcode/package.xcworkspace/contents.xcworkspacedata
 .swiftpm/xcode/xcshareddata/xcschemes/
-.netrc
-Sources/__generated/Client.swift
-Sources/__generated/Server.swift
-Sources/__generated/Types.swift
+
+# Generated code
+Sources/__generated/
 Sources/**/openapi.json
+
+# Secrets
+ApiKey_*
+.netrc
+
+# Local
+Makefile.local
