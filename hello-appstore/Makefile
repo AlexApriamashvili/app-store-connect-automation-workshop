@@ -7,8 +7,11 @@ API_GENERATOR_CLI_PATH := ./swift-openapi-generator
 SPEC_URL := https://developer.apple.com/sample-code/app-store-connect/app-store-connect-openapi-specification.zip
 
 GEN_OUTPUT_DIR := Sources/__generated/
-CLI_SRC := ./Sources
+CLI_SRC := ./Sources/hello-appstore
 LOCAL_SPEC_PATH := $(CLI_SRC)/openapi.json
+
+.PHONY : all
+all: api_schema build run
 
 # build CLI
 build:
@@ -41,8 +44,9 @@ test_request:
 # Generate the API schema and the transport layer using swift-openapi-generator CLI
 api_schema:
 	mkdir -p $(GEN_OUTPUT_DIR)
-	curl -fsSL $(SPEC_URL) | bsdtar -xOf - > $(LOCAL_SPEC_PATH)
+	curl -fsSL $(SPEC_URL) | bsdtar -xOf - | jq . > $(LOCAL_SPEC_PATH)
 	$(API_GENERATOR_CLI_PATH) generate \
 		$(CLI_SRC)/openapi.json \
 		--config $(CLI_SRC)/openapi-generator-config.yaml \
 		--output-directory $(GEN_OUTPUT_DIR)
+	sed -i '' 's/: String, Codable, Hashable, Sendable, CaseIterable {}$$/: String, Codable, Hashable, Sendable, CaseIterable { case _placeholder = "_placeholder" }/g' $(GEN_OUTPUT_DIR)/Types.swift
